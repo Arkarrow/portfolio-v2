@@ -50,10 +50,10 @@ const schema = [
       ))}
     </div>
 
-    {p.privacy && (
+    {p.policy && (
       <>
         <h2 class="label" style="margin:32px 0 0;font-weight:400;font-size:12.5px;">privacy</h2>
-        <p style="margin:10px 0 0;text-wrap:pretty;">{p.privacy}</p>
+        <p style="margin:10px 0 0;text-wrap:pretty;">{p.policy.summary} <a class="hl" href={`/${p.slug}/privacy/`}>Read the privacy policy</a></p>
       </>
     )}
   </article>

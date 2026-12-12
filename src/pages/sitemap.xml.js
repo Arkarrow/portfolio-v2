@@ -7,6 +7,7 @@ export function GET({ site }) {
   for (const p of projects) {
     paths.push(`/${p.slug}/`);
     if (p.faq) paths.push(`/${p.slug}/support/`);
+    if (p.policy) paths.push(`/${p.slug}/privacy/`);
   }
   const urls = paths
     .map((path) => `  <url><loc>${new URL(path, site).href}</loc><lastmod>${today}</lastmod></url>`)

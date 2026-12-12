@@ -68,7 +68,7 @@ const schema = [
       <div><dt class="label">platform</dt><dd style="margin:2px 0 0;">{p.stack}</dd></div>
     </dl>
     {p.support && <p style="margin:18px 0 0;font-size:15px;">Need help with {name}? <a class="hl" href={p.support} target="_blank" rel="noopener">Support</a></p>}
-    {!p.support && p.faq && <p style="margin:18px 0 0;font-size:15px;">Need help with {name}? <a class="hl" href={`/${p.slug}/support/`}>Support</a></p>}
+    {!p.support && p.faq && <p style="margin:18px 0 0;font-size:15px;">Need help with {name}? <a class="hl" href={`/${p.slug}/support/`}>Support</a>{p.policy && <> · <a class="hl" href={`/${p.slug}/privacy/`}>Privacy policy</a></>}</p>}
     {extra.length > 0 && (
       <div style="margin-top:22px;">
         <div class="label">links</div>

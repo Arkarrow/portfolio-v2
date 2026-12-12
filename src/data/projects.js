@@ -9,8 +9,10 @@
 //   why      why the product is positioned this way: [short claim, explanation]
 //   shots    [file in /public/work without extension, alt text]
 //   links    links[0] is the main button; `cta` overrides its label
-//   faq      [question, answer] for the support page; `privacy` adds a privacy paragraph there.
+//   faq      [question, answer] for the support page.
 //            A project without `faq` gets no support page here.
+//   policy   the app's privacy policy, shown at /<slug>/privacy/: a summary, then sections with
+//            paragraphs (`p`), bullet points (`list`) and closing paragraphs (`after`)
 //   support  an outside help page, used instead of a support page here (Period. has its own site)
 export const projects = [
   {
@@ -121,7 +123,62 @@ export const projects = [
         "The interface is in 24 languages and the cards are translated into 22."
       ]
     ],
-    "privacy": "No account, no ads, no data collected. Your voice is analysed on your iPhone and is never sent or stored. Your progress syncs through your own iCloud."
+    "policy": {
+      "updated": "12 December 2026",
+      "summary": "Yaletown collects no data. Nothing you do in the app is sent to me or to anyone else.",
+      "sections": [
+        {
+          "h": "What Yaletown collects",
+          "p": [
+            "Nothing. There is no account to create, no advertising, no analytics and no tracking. The app does not talk to any server of mine."
+          ]
+        },
+        {
+          "h": "Your voice",
+          "p": [
+            "When you tap Speak, the microphone listens so the app can check your pronunciation. Speech recognition and the analysis of your rhythm, intonation and stress run entirely on your iPhone. The app requires on-device recognition, so your audio is not sent to Apple or to anyone else, and it is not recorded or kept once the check is done."
+          ]
+        },
+        {
+          "h": "Your progress",
+          "p": [
+            "Your streak, your cards and your settings are stored on your device. If iCloud is turned on, they are also synced through your own iCloud account so they follow you from one device to another. That data stays in your Apple account: I cannot see it. You can turn this off in the iOS settings for iCloud."
+          ]
+        },
+        {
+          "h": "Permissions",
+          "p": [
+            "Yaletown asks for two permissions, and only when you first tap Speak."
+          ],
+          "list": [
+            "Microphone, to hear your answer.",
+            "Speech recognition, to check each word on the device."
+          ],
+          "after": [
+            "You can refuse both. The cards, the audio and the spaced repetition keep working without them."
+          ]
+        },
+        {
+          "h": "Children",
+          "p": [
+            "Yaletown does not collect personal data from anyone, children included."
+          ]
+        },
+        {
+          "h": "Changes",
+          "p": [
+            "If this policy changes, the new version will be published on this page with a new date."
+          ]
+        },
+        {
+          "h": "Contact",
+          "p": [
+            "Questions about this policy or about your data: jules.levassort@gmail.com. I answer myself.",
+            "The app is published by Jules Levassort, Paris, France."
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "kroak",
@@ -174,7 +231,101 @@ export const projects = [
         "Can I rename the toad?",
         "Yes. Kroaky is only the default name."
       ]
-    ]
+    ],
+    "policy": {
+      "updated": "28 April 2026",
+      "summary": "Your most personal data (journal, feelings, photos, audio) never leaves your phone. Your banking data is read through a licensed provider so the app can work, and is never sold.",
+      "note": "Kroak is not released yet. This policy describes the app as it is being built and will be updated at launch.",
+      "sections": [
+        {
+          "h": "Banking data, through Powens",
+          "list": [
+            "What: your accounts and your transactions (amount, date, merchant label), to show your spending in the app.",
+            "How: you connect your bank through Powens, a provider licensed by the French regulator (ACPR) under the European payment services rules. Powens keeps the access tokens. Kroak reads the data to work out your balance, your margin and your spending trend.",
+            "Where: a local cache on your phone, refreshed each time you open the app. No copy on Kroak servers.",
+            "How long: when you disconnect a bank, its cache is erased."
+          ]
+        },
+        {
+          "h": "Your journal (text, audio, photo, video)",
+          "list": [
+            "What: whatever you write or record in your Kroak journal.",
+            "Where: only on your phone. Text is protected by the iOS Keychain or the Android Keystore. Audio, photo and video files stay inside the app's private storage.",
+            "Cloud: none. Your journal is never sent over the internet.",
+            "How long: you decide. You can delete each entry, or erase everything by signing out."
+          ]
+        },
+        {
+          "h": "Conversations with Kroak (the AI chat)",
+          "list": [
+            "What: your messages in the chat, together with a non-personal summary of your finances (spending categories and margin, without sensitive merchant names).",
+            "Sent to: Anthropic, which provides the language model behind the chat, under Anthropic's terms for its API.",
+            "Never sent: the content of your journal.",
+            "How long: Kroak does not keep these conversations. Anthropic keeps them for the period set out in its own terms."
+          ]
+        },
+        {
+          "h": "Permissions",
+          "list": [
+            "Microphone: for voice notes in the journal, only while you record.",
+            "Camera: to add a photo or a video to an entry, only when you ask.",
+            "Photo library: to pick an existing photo or video.",
+            "Location, while using the app: to recognise where you spend and place transactions on the spending map. Never in the background, never shared.",
+            "Health: write-only. Kroak writes your minutes of mindful breathing to Apple Health and never reads your health data.",
+            "Notifications: generated on the device. They never contain an amount or journal content."
+          ]
+        },
+        {
+          "h": "What Kroak never does",
+          "list": [
+            "No third-party analytics.",
+            "No advertising.",
+            "No selling of your data, in any form.",
+            "No profiling for commercial purposes.",
+            "No cookies and no tracking across apps.",
+            "No sending of your journal outside your phone."
+          ]
+        },
+        {
+          "h": "Your rights",
+          "p": [
+            "Under the GDPR you can access, erase and export your data, and you can complain to the French data protection authority, the CNIL, at any time."
+          ],
+          "list": [
+            "Access: your banking data and your journal are already visible in the app.",
+            "Erasure: signing out from your profile erases the cache, the journal, the media and the settings.",
+            "Portability: on request, you receive an export of the data Kroak holds, which is essentially your bank connections and your settings. The journal is already entirely on your phone."
+          ]
+        },
+        {
+          "h": "Who else is involved",
+          "list": [
+            "Powens, France: bank aggregation.",
+            "Anthropic, United States: language model for the chat.",
+            "Apple: Health data kept on the device, and notification delivery."
+          ]
+        },
+        {
+          "h": "Minors",
+          "p": [
+            "Kroak is not intended for people under 18. If an account turns out to belong to a minor, it is deleted."
+          ]
+        },
+        {
+          "h": "Changes",
+          "p": [
+            "You will be told in the app about any significant change. The current version is always on this page."
+          ]
+        },
+        {
+          "h": "Contact",
+          "p": [
+            "Questions, complaints or GDPR requests: jules.levassort@gmail.com. Reply within 72 hours on working days.",
+            "Kroak is published by Jules Levassort, Paris, France."
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "fusion",
@@ -231,7 +382,49 @@ export const projects = [
         "French only for now. It works on iPhone and iPad."
       ]
     ],
-    "privacy": "No account, no sign-up, no data collected. Everything works offline, and the app never records your answers."
+    "policy": {
+      "updated": "12 December 2026",
+      "summary": "Fusion collects no data. It works offline and never records what you say to each other.",
+      "sections": [
+        {
+          "h": "What Fusion collects",
+          "p": [
+            "Nothing. There is no account, no sign-up, no advertising, no analytics and no tracking. The app makes no network connection: everything works offline."
+          ]
+        },
+        {
+          "h": "What stays on your device",
+          "p": [
+            "Fusion remembers, on your device only, which cards you have already seen and a few settings, such as whether the adult deck is hidden. Deleting the app deletes all of it."
+          ]
+        },
+        {
+          "h": "Your answers",
+          "p": [
+            "The app only shows questions. It does not use the microphone, and it never records, stores or sends your answers."
+          ]
+        },
+        {
+          "h": "Adult content",
+          "p": [
+            "The spicy deck is written for adults. The app asks you to confirm you are over 18 before opening it the first time, and you can hide it from the menu."
+          ]
+        },
+        {
+          "h": "Changes",
+          "p": [
+            "If this policy changes, the new version will be published on this page with a new date."
+          ]
+        },
+        {
+          "h": "Contact",
+          "p": [
+            "Questions about this policy or about your data: jules.levassort@gmail.com. I answer myself.",
+            "The app is published by Jules Levassort, Paris, France."
+          ]
+        }
+      ]
+    }
   }
 ];
 

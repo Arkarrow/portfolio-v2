@@ -20,8 +20,9 @@ npm run preview   # serves dist/ locally
 | `/about/` | A short bio |
 | `/<project>/` | One project: `period`, `yaletown`, `kroak`, `fusion` |
 | `/<project>/support/` | Help and contact for that app (Period. links to its own help page instead) |
+| `/<project>/privacy/` | Privacy policy of that app |
 
-For the App Store, give `https://juleslevassort.com/<project>/support/` as the **Support URL** and `https://juleslevassort.com/<project>/` as the **Marketing URL**. The privacy policy URL is a separate field and still needs its own page for each app.
+For the App Store, give `https://juleslevassort.com/<project>/support/` as the **Support URL** and `https://juleslevassort.com/<project>/` as the **Marketing URL**. The **Privacy Policy URL** is `https://juleslevassort.com/<project>/privacy/`.
 
 ## Change the content
 
@@ -40,6 +41,16 @@ Each page sets its own title, description, canonical address and preview image t
 - Preview images (1200 x 630) are in `public/og/`, one per project plus `home.jpg`. They are plain image files: replace them when a project's look changes.
 
 After the site is online, add it to Google Search Console and submit `https://juleslevassort.com/sitemap.xml` there. That step cannot be done from the code.
+
+## Put it online with Caddy
+
+`Caddyfile` at the root of the project serves the site on `juleslevassort.com` with HTTPS, compression, long caching for the build's fingerprinted files, a redirect from `www`, and the site's own 404 page.
+
+1. Run `npm run build`.
+2. Copy the contents of `dist/` to the server, for example `rsync -az --delete dist/ user@server:/var/www/juleslevassort.com/`.
+3. Set `root` in the Caddyfile to that folder, then `caddy validate --config Caddyfile` and `caddy reload`.
+
+If the server already has a Caddyfile for other sites, paste the two blocks into it instead of replacing it.
 
 ## Where things are
 

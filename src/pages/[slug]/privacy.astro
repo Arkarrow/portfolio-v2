@@ -1,0 +1,45 @@
+---
+// Privacy policy for one app. This address is the one to give Apple as the app's Privacy Policy URL.
+import Base from '../../layouts/Base.astro';
+import { projects, bare } from '../../data/projects.js';
+
+export function getStaticPaths() {
+  // Only apps with a written policy get a page here.
+  return projects.filter((project) => project.policy).map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project: p } = Astro.props;
+const name = bare(p.name);
+const policy = p.policy;
+const url = `https://juleslevassort.com/${p.slug}/privacy/`;
+const schema = [
+  { '@type': 'WebPage', '@id': url, url, name: `${name} privacy policy`, about: { '@id': `https://juleslevassort.com/${p.slug}/#app` }, inLanguage: 'en' },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Work', item: 'https://juleslevassort.com/work/' },
+      { '@type': 'ListItem', position: 2, name, item: `https://juleslevassort.com/${p.slug}/` },
+      { '@type': 'ListItem', position: 3, name: 'Privacy policy', item: url },
+    ],
+  },
+];
+---
+
+<Base current="work" title={`${name} privacy policy · Jules Levassort`} description={`Privacy policy of ${name}: ${policy.summary}`} image={`/og/${p.slug}.jpg`} schema={schema}>
+  <article class="col policy">
+    <a class="hl mono" href={`/${p.slug}/`} style="font-size:12.5px;">← {name}</a>
+    <h1 class="h1 sm" style="margin-top:30px;">{name} privacy policy</h1>
+    <p class="mono" style="margin:12px 0 0;font-size:12.5px;opacity:.65;">last updated {policy.updated}</p>
+    <p class="lead">{policy.summary}</p>
+    {policy.note && <p class="note">{policy.note}</p>}
+
+    {policy.sections.map((section) => (
+      <section>
+        <h2>{section.h}</h2>
+        {section.p?.map((text) => <p>{text}</p>)}
+        {section.list && <ul>{section.list.map((item) => <li>{item}</li>)}</ul>}
+        {section.after?.map((text) => <p>{text}</p>)}
+      </section>
+    ))}
+  </article>
+</Base>
