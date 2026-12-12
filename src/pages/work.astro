@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, contact, person } from '../data/projects.js';
+
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    name: 'Work by Jules Levassort',
+    url: 'https://juleslevassort.com/work/',
+    author: { '@id': person['@id'] },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `https://juleslevassort.com/${p.slug}/` })),
+    },
+  },
+  person,
+];
+---
+
+<Base
+  current="work"
+  title="Work: Period., Yaletown, Kroak and Fusion · Jules Levassort"
+  description="Apps designed and built by Jules Levassort: Period., a daily debate app; Yaletown, spoken English practice; Kroak, personal finance; Fusion, a card game for couples."
+  schema={schema}
+>
+  <div style="width:min(560px,100%);animation:in .5s ease both;">
+    <h1 class="h1 sm" style="font-size:clamp(32px,4.6vw,44px);">things I’ve built.</h1>
+    <p style="margin:12px 0 30px;">with love. don’t take my word for it, try them. full career on <a class="hl" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>.</p>
+    {projects.map((p) => (
+      <a class="row" href={`/${p.slug}/`}>
+        <span style="flex:1;min-width:0;">
+          <span class="t"><span class="hl">{p.name}</span></span>
+          <span class="d">{p.line}</span>
+        </span>
+        <span class="go" aria-hidden="true" style="flex:none;">→</span>
+      </a>
+    ))}
+    <div style="border-top:1px solid var(--soft);"></div>
+  </div>
+</Base>

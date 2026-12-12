@@ -1,0 +1,78 @@
+---
+// Support page for one app. This address is the one to give Apple as the app's Support URL:
+// it names the app and gives a direct way to reach its developer, which is what App Review asks for.
+import Base from '../../layouts/Base.astro';
+import { projects, contact, bare } from '../../data/projects.js';
+
+export function getStaticPaths() {
+  // Only apps that list support questions get a page here.
+  return projects.filter((project) => project.faq).map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project: p } = Astro.props;
+const name = bare(p.name);
+const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`${name} support`)}`;
+
+const url = `https://juleslevassort.com/${p.slug}/support/`;
+const schema = [
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    url,
+    about: { '@id': `https://juleslevassort.com/${p.slug}/#app` },
+    mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Work', item: 'https://juleslevassort.com/work/' },
+      { '@type': 'ListItem', position: 2, name, item: `https://juleslevassort.com/${p.slug}/` },
+      { '@type': 'ListItem', position: 3, name: 'Support', item: url },
+    ],
+  },
+];
+---
+
+<Base current="work" title={`${name} support and contact · Jules Levassort`} description={`Help for ${name}: answers to common questions and a direct way to contact the developer, Jules Levassort.`} image={`/og/${p.slug}.jpg`} schema={schema}>
+  <article class="col">
+    <a class="hl mono" href={`/${p.slug}/`} style="font-size:12.5px;">← {name}</a>
+    <h1 class="h1 sm" style="margin-top:30px;">{name} support</h1>
+    <p class="lead">A question, a bug, an idea? Write to me. I read everything and I answer myself.</p>
+    <a class="cta" href={mail} style="margin-top:22px;">{contact.email} <span aria-hidden="true">↗</span></a>
+
+    <h2 class="label" style="margin:44px 0 0;font-weight:400;font-size:12.5px;">common questions</h2>
+    <div class="faq">
+      {p.faq.map(([q, a]) => (
+        <div class="qa">
+          <button class="q" type="button" aria-expanded="false"><span>{q}</span><span class="pm" aria-hidden="true"></span></button>
+          <div class="a"><div><p>{a}</p></div></div>
+        </div>
+      ))}
+    </div>
+
+    {p.privacy && (
+      <>
+        <h2 class="label" style="margin:32px 0 0;font-weight:400;font-size:12.5px;">privacy</h2>
+        <p style="margin:10px 0 0;text-wrap:pretty;">{p.privacy}</p>
+      </>
+    )}
+  </article>
+</Base>
+
+<script>
+  // One answer open at a time. The height animation itself is done in CSS.
+  const items = [...document.querySelectorAll<HTMLElement>('.qa')];
+  for (const item of items) {
+    item.querySelector('.q')!.addEventListener('click', () => {
+      const opening = !item.classList.contains('open');
+      for (const other of items) {
+        other.classList.remove('open');
+        other.querySelector('.q')!.setAttribute('aria-expanded', 'false');
+      }
+      if (opening) {
+        item.classList.add('open');
+        item.querySelector('.q')!.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+</script>

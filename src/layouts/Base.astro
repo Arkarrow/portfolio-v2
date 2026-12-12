@@ -1,0 +1,93 @@
+---
+// Shared shell for every page: head (with everything search engines and link previews read),
+// top bar, the animated strip at the bottom, and the footer link.
+import '@fontsource-variable/inter';
+import '@fontsource/dm-mono/400.css';
+import '../styles/global.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { contact } from '../data/projects.js';
+
+interface Props {
+  /** Full text of the browser tab and search result title. */
+  title: string;
+  /** One or two sentences shown under the title in search results. Aim for 120 to 160 characters. */
+  description: string;
+  current?: 'home' | 'work' | 'about';
+  /** Social preview image, 1200 x 630, as a path from the site root. */
+  image?: string;
+  /** Structured data objects (schema.org) describing the page. */
+  schema?: Record<string, unknown>[];
+  /** Keep the page out of search results. */
+  noindex?: boolean;
+}
+
+const { title, description, current = 'home', image = '/og/home.jpg', schema = [], noindex = false } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const graph = schema.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }) : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Jules Levassort" />
+    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+
+    <meta property="og:site_name" content="Jules Levassort" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
+
+    {graph && <script type="application/ld+json" set:html={graph} />}
+  </head>
+  <body>
+    <div id="sky" aria-hidden="true"></div>
+    <div id="trail" aria-hidden="true"></div>
+
+    <header class="site-head">
+      <a class="hl name" href="/" style="text-decoration:none;">Jules Levassort</a>
+      <nav aria-label="Pages">
+        <a class="tab" href="/work/" aria-current={current === 'work' ? 'page' : undefined}>work</a>
+        <a class="tab" href="/about/" aria-current={current === 'about' ? 'page' : undefined}>about</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <div class="story" aria-hidden="true"><pre id="story"></pre></div>
+
+    <footer class="site-foot">
+      <a class="hl hello" href={`mailto:${contact.email}`}>say hello</a>
+    </footer>
+
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>

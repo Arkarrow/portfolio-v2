@@ -1,0 +1,59 @@
+---
+// The yellow handheld on the home page. It shows the projects marked `featured` in the data.
+// With one project there is a single key that opens it; with several, arrows flip through them.
+import { projects } from '../data/projects.js';
+
+const screens = projects.filter((p) => p.featured).map((p, i) => ({
+  tag: i === 0 ? 'currently building' : 'also building',
+  name: p.name,
+  line: p.line,
+  href: `/${p.slug}/`,
+}));
+const multi = screens.length > 1;
+---
+
+<div class="dev" style="margin-top:30px;width:min(320px,88vw);padding:16px;border-radius:28px 28px 34px 34px;" data-screens={JSON.stringify(screens)}>
+  <div class="lcd" aria-live="polite" style="position:relative;height:150px;padding:13px 14px;border-radius:10px;text-align:left;font-family:'DM Mono',ui-monospace,monospace;overflow:hidden;">
+    <div style="display:flex;justify-content:space-between;font-size:11px;"><span data-tag>{screens[0].tag}</span>{multi && <span data-count>1/{screens.length}</span>}</div>
+    <div style="margin-top:9px;font-size:22px;line-height:1.1;"><span data-name>{screens[0].name}</span><span class="caret">_</span></div>
+    <div data-line style="margin-top:8px;font-size:12px;line-height:1.45;max-width:17em;">{screens[0].line}</div>
+    <pre data-pet aria-hidden="true" style="position:absolute;right:12px;bottom:9px;margin:0;font:inherit;font-size:12px;line-height:1.1;"> /\_/\
+( o.o )</pre>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:14px;">
+    {multi && <button class="key" type="button" data-prev aria-label="Previous project">◂</button>}
+    <a class="key big" data-open href={screens[0].href} aria-label={`Open ${screens[0].name}`}>↗</a>
+    {multi && <button class="key" type="button" data-next aria-label="Next project">▸</button>}
+  </div>
+</div>
+
+<script>
+  const dev = document.querySelector<HTMLElement>('.dev[data-screens]');
+  if (dev) {
+    const screens = JSON.parse(dev.dataset.screens || '[]');
+    const q = (s: string) => dev.querySelector<HTMLElement>(s)!;
+    let i = 0;
+    const show = () => {
+      const s = screens[i];
+      q('[data-tag]').textContent = s.tag;
+      const count = dev.querySelector('[data-count]');
+      if (count) count.textContent = `${i + 1}/${screens.length}`;
+      q('[data-name]').textContent = s.name;
+      q('[data-line]').textContent = s.line;
+      const open = q('[data-open]') as HTMLAnchorElement;
+      open.href = s.href;
+      open.setAttribute('aria-label', `Open ${s.name}`);
+    };
+    dev.querySelector('[data-prev]')?.addEventListener('click', () => { i = (i + screens.length - 1) % screens.length; show(); });
+    dev.querySelector('[data-next]')?.addEventListener('click', () => { i = (i + 1) % screens.length; show(); });
+
+    // The cat blinks.
+    const pet = q('[data-pet]');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        pet.textContent = ' /\\_/\\\n( -.- )';
+        setTimeout(() => { pet.textContent = ' /\\_/\\\n( o.o )'; }, 300);
+      }, 4400);
+    }
+  }
+</script>

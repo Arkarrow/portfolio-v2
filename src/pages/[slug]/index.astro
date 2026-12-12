@@ -1,0 +1,85 @@
+---
+// One page per project. This address is the one to give Apple as the app's Marketing URL.
+import Base from '../../layouts/Base.astro';
+import { projects, bare, person } from '../../data/projects.js';
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({ params: { slug: project.slug }, props: { index } }));
+}
+
+const { index } = Astro.props;
+const n = projects.length;
+const p = projects[index];
+const prev = projects[(index + n - 1) % n];
+const next = projects[(index + 1) % n];
+const name = bare(p.name);
+const main = p.links[0];
+const extra = p.links.slice(1);
+const wide = p.shots.length === 1;
+
+const url = `https://juleslevassort.com/${p.slug}/`;
+const schema = [
+  {
+    '@type': 'MobileApplication',
+    '@id': `${url}#app`,
+    name,
+    description: p.seoDescription,
+    url,
+    applicationCategory: p.category,
+    ...(p.os ? { operatingSystem: p.os } : {}),
+    image: `https://juleslevassort.com/og/${p.slug}.jpg`,
+    screenshot: p.shots.map(([file]) => `https://juleslevassort.com/work/${file}.jpg`),
+    author: { '@id': person['@id'] },
+    ...(main ? { sameAs: [main.href] } : {}),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Jules Levassort', item: 'https://juleslevassort.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://juleslevassort.com/work/' },
+      { '@type': 'ListItem', position: 3, name, item: url },
+    ],
+  },
+  person,
+];
+---
+
+<Base current="work" title={`${p.seoTitle} · Jules Levassort`} description={p.seoDescription} image={`/og/${p.slug}.jpg`} schema={schema}>
+  <article class="col">
+    <a class="hl mono" href="/work/" style="font-size:12.5px;">← all work</a>
+    <div class="mono" style="margin-top:30px;font-size:12.5px;">{p.role}</div>
+    <h1 class="h1 sm" style="margin-top:10px;text-wrap:balance;">{p.name}</h1>
+    <p class="lead">{p.lead}</p>
+    {main && (
+      <a class="cta" href={main.href} target="_blank" rel="noopener" style="margin-top:22px;">{p.cta || `Try ${name}`}</a>
+    )}
+    <div class="shots">
+      {p.shots.map(([file, alt], i) => (
+        <img src={`/work/${file}.jpg`} alt={alt} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" width={wide ? 1200 : 660} height={wide ? 630 : 1434} />
+      ))}
+    </div>
+    {p.body.map((para) => <p style="margin:22px 0 0;text-wrap:pretty;">{para}</p>)}
+    <h2 class="label" style="margin:40px 0 0;font-weight:400;font-size:12.5px;">why this, and not something else</h2>
+    {p.why.map(([claim, text]) => (
+      <p style="margin:14px 0 0;text-wrap:pretty;"><strong style="font-weight:590;">{claim}</strong> {text}</p>
+    ))}
+    <dl style="display:flex;flex-wrap:wrap;gap:6px 40px;margin:30px 0 0;padding:16px 0;border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);font-size:15px;">
+      <div><dt class="label">role</dt><dd style="margin:2px 0 0;">{p.role}</dd></div>
+      <div><dt class="label">platform</dt><dd style="margin:2px 0 0;">{p.stack}</dd></div>
+    </dl>
+    {p.support && <p style="margin:18px 0 0;font-size:15px;">Need help with {name}? <a class="hl" href={p.support} target="_blank" rel="noopener">Support</a></p>}
+    {!p.support && p.faq && <p style="margin:18px 0 0;font-size:15px;">Need help with {name}? <a class="hl" href={`/${p.slug}/support/`}>Support</a></p>}
+    {extra.length > 0 && (
+      <div style="margin-top:22px;">
+        <div class="label">links</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+          {extra.map((l) => <a class="chip" href={l.href} target="_blank" rel="noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
+        </div>
+      </div>
+    )}
+    <nav aria-label="More projects" style="display:flex;justify-content:space-between;gap:20px;margin-top:40px;font-size:15px;">
+      <a href={`/${prev.slug}/`} style="text-align:left;text-decoration:none;"><span class="label" style="display:block;white-space:nowrap;">← previous</span><span class="hl">{prev.name}</span></a>
+      <a href={`/${next.slug}/`} style="text-align:right;text-decoration:none;"><span class="label" style="display:block;white-space:nowrap;">next →</span><span class="hl">{next.name}</span></a>
+    </nav>
+  </article>
+</Base>

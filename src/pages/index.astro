@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Device from '../components/Device.astro';
+import { contact, person, projects } from '../data/projects.js';
+
+const schema = [
+  { '@type': 'WebSite', '@id': 'https://juleslevassort.com/#site', url: 'https://juleslevassort.com/', name: 'Jules Levassort', inLanguage: 'en', publisher: { '@id': person['@id'] } },
+  { ...person, email: `mailto:${contact.email}` },
+];
+---
+
+<Base
+  current="home"
+  title="Jules Levassort, software engineer in Paris"
+  description="Jules Levassort is a software engineer in Paris working on emerging technologies, from spatial computing to AI systems. Maker of Period., Yaletown, Kroak and Fusion."
+  schema={schema}
+>
+  <div class="page">
+    <h1 class="h1">hi, I’m Jules.</h1>
+    <p style="margin:16px 0 0;max-width:24em;font-size:18px;text-wrap:balance;">a software engineer in Paris working on emerging technologies, from spatial computing to AI systems.</p>
+    <Device />
+    <ul class="sr-only">
+      {projects.map((p) => <li><a href={`/${p.slug}/`}>{p.name} {p.line}</a></li>)}
+    </ul>
+    <div aria-label="Find Jules online" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;margin-top:26px;">
+      <a class="ico" href={contact.linkedin} target="_blank" rel="noopener me" aria-label="Jules Levassort on LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6.94048 4.99993C6.94011 5.81424 6.44608 6.54702 5.69134 6.85273C4.9366 7.15845 4.07187 6.97605 3.5049 6.39155C2.93793 5.80704 2.78195 4.93715 3.1105 4.19207C3.43906 3.44699 4.18654 2.9755 5.00048 2.99993C6.08155 3.03238 6.94097 3.91837 6.94048 4.99993ZM7.00048 8.47993H3.00048V20.9999H7.00048V8.47993ZM13.3205 8.47993H9.34048V20.9999H13.2805V14.4299C13.2805 10.7699 18.0505 10.4299 18.0505 14.4299V20.9999H22.0005V13.0699C22.0005 6.89993 14.9405 7.12993 13.2805 10.1599L13.3205 8.47993Z"></path></svg></a>
+    </div>
+  </div>
+</Base>
